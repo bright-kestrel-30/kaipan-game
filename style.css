@@ -1,88 +1,166 @@
-/* 开盘 · 股市盲盒挑战 — Ferrari DESIGN.md 配色（2026-12-03）
-   规范来源：~/workspace/awesome-design-md/design-md/ferrari/DESIGN.md（MIT）
-   底色近黑 #181818（不用纯黑）· 卡片 #303030 · 唯一强调色 Rosso Corsa #da291c
-   字体 Inter 500 代 FerrariSans（官方注明替代；无外部字体依赖，大陆直连不受影响）
-   全部圆角 0 · 不用阴影 · 层级靠颜色深浅 + 发丝线 · 8px 间距梯子 */
+/* 开盘 · 股市盲盒挑战 — Apple Liquid Glass（iOS 26 玻璃拟态）2026-12-07
+   依据：Liquid Glass 设计系统（liquidglass.onemorethink.dev/docs）
+   画布近黑 #0b0e14 + 极光光斑（蓝/青/紫，微弱红点缀）· 玻璃 rgba(255,255,255,.08)
+   + blur(24px) saturate(180%) · 边缘折射 feDisplacementMap · 指针跟随高光
+   强调色：蓝 #0a84ff / 亮蓝 #64d2ff · 涨 #ff453a 跌 #30d158（中国习惯）
+   字体 SF Pro 栈（系统字体，无外部依赖，大陆直连不受影响）
+   动效全部弹簧曲线 cubic-bezier(0.22,1,0.36,1) · hover 只在 (hover:hover) 内 */
 
 :root{
   color-scheme:dark;
-  --bg:#181818;          /* canvas */
-  --panel:#303030;       /* canvas-elevated / 卡片 */
-  --text:#ffffff;        /* ink */
-  --muted:#969696;       /* body */
-  --faint:#666666;       /* muted */
-  --hairline:#303030;    /* 1px 分隔线 */
-  --accent:#da291c;      /* Rosso Corsa */
-  --accent-active:#b01e0a;
-  --up:#da291c;          /* 红涨 */
-  --down:#03904a;        /* 绿跌（Ferrari semantic-success） */
-  --warn:#f13a2c;        /* Ferrari semantic-warning */
-  --info:#4c98b9;        /* Ferrari semantic-info */
+  --bg:#0b0e14;          /* 画布 */
+  --glass:rgba(255,255,255,0.08);
+  --glass-soft:rgba(255,255,255,0.05);
+  --glass-deep:rgba(0,0,0,0.18);
+  --glass-border:rgba(255,255,255,0.22);
+  --glass-border-soft:rgba(255,255,255,0.12);
+  --text:#ffffff;
+  --muted:#a1a1aa;
+  --faint:#71717a;
+  --accent:#0a84ff;      /* 系统蓝 */
+  --accent-bright:#64d2ff;
+  --accent-glass:rgba(10,132,255,0.55);
+  --accent-glass-deep:rgba(10,132,255,0.4);
+  --up:#ff453a;          /* 红涨（玻璃上的亮色） */
+  --down:#30d158;        /* 绿跌 */
+  --warn:#ff453a;
+  --violet:#bf5af2;
+  --spring:cubic-bezier(0.22,1,0.36,1);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
-  font-family:'Inter',-apple-system,system-ui,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
-main{max-width:1280px;margin:auto;padding:0 48px}
+  font-family:-apple-system,'SF Pro Display','SF Pro Text','Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{position:relative;z-index:1;max-width:1280px;margin:auto;padding:0 48px}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
 button:disabled{opacity:.4;cursor:default}
 
-/* ---- 顶栏：64px，Cavallino 式红方块 + 大写导航 ---- */
-header{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hairline)}
-.brand{text-decoration:none;color:var(--text);font-size:22px;font-weight:500;letter-spacing:2px;display:flex;align-items:center;gap:12px}
-.brand b{background:var(--accent);color:#fff;width:34px;height:34px;line-height:34px;text-align:center;font-weight:700}
-.brand span{font-size:10px;font-weight:500;letter-spacing:1.6px;color:var(--muted)}
-.quiet{border:0;background:none;color:var(--text);font-size:13px;font-weight:600;letter-spacing:.65px;text-transform:uppercase}
+/* ---- 极光底：fixed 光斑层 + blur(60px)，玻璃才有东西可折射 ---- */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(60px)}
+.orb-a{width:560px;height:560px;left:-120px;top:-160px;opacity:.55;
+  background:radial-gradient(circle,#0a84ff 0%,transparent 65%);
+  animation:breathe 20s ease-in-out infinite alternate}
+.orb-b{width:480px;height:480px;right:-100px;top:12%;opacity:.35;
+  background:radial-gradient(circle,#64d2ff 0%,transparent 65%);
+  animation:breathe 20s ease-in-out infinite alternate-reverse;animation-delay:-6s}
+.orb-c{width:520px;height:520px;left:32%;bottom:-220px;opacity:.3;
+  background:radial-gradient(circle,#bf5af2 0%,transparent 65%);
+  animation:breathe 20s ease-in-out infinite alternate;animation-delay:-12s}
+.orb-d{width:300px;height:300px;right:18%;bottom:-80px;opacity:.18;
+  background:radial-gradient(circle,#ff453a 0%,transparent 65%);
+  animation:breathe 20s ease-in-out infinite alternate-reverse;animation-delay:-3s}
+@keyframes breathe{from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(40px,-30px,0) scale(1.15)}}
 
-/* ---- 英雄区：大标题 500 字重负字距，红字只给“出手？”一处 ---- */
+/* ---- 玻璃材质：磨砂 + 饱和 + 顶部高光 + 柔和投影 ---- */
+.glass{position:relative;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 8px 32px rgba(0,0,0,0.35)}
+/* 边缘折射层：只在主卡片与结算条上，feDisplacementMap 轻微扭曲边缘高光；
+   不支持 filter:url() 时静默回落为普通高光渐变 */
+.setup.glass::before,.game.glass::before,#result.glass::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0.02) 22%,transparent 40%,transparent 62%,rgba(255,255,255,0.05) 82%,rgba(255,255,255,0.12) 100%);
+  filter:url(#glass-edge)}
+/* 指针跟随高光：--mx/--my 由内联脚本写入，仅 (hover:hover)+(pointer:fine) 启用 */
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,0.14),transparent 70%);
+  transition:opacity .3s var(--spring)}
+
+/* ---- 入场：淡入上浮，卡片错开 80ms ---- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+header{animation:rise .6s var(--spring) both}
+.intro{animation:rise .6s var(--spring) .05s both}
+.setup{animation:rise .6s var(--spring) .1s both}
+.game{animation:rise .6s var(--spring) .18s both}
+#result{animation:rise .6s var(--spring) both}
+.board{animation:rise .6s var(--spring) .26s both}
+.lower{animation:rise .6s var(--spring) .34s both}
+
+/* ---- 顶栏 ---- */
+header{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--glass-border-soft)}
+.brand{text-decoration:none;color:var(--text);font-size:22px;font-weight:600;letter-spacing:2px;display:flex;align-items:center;gap:12px}
+.brand b{background:var(--accent-glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid rgba(255,255,255,0.25);border-radius:10px;color:#fff;width:34px;height:34px;line-height:32px;text-align:center;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 4px 16px rgba(0,0,0,0.3)}
+.brand span{font-size:10px;font-weight:500;letter-spacing:1.6px;color:var(--muted)}
+.quiet{border:1px solid var(--glass-border);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  color:var(--text);font-size:13px;font-weight:600;letter-spacing:.65px;text-transform:uppercase;
+  border-radius:9999px;padding:9px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.2);
+  transition:background-color .25s var(--spring),transform .15s var(--spring)}
+.quiet:active{transform:scale(0.97)}
+
+/* ---- 英雄区 ---- */
 .intro{padding:96px 0 64px}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
-h1{font-size:56px;line-height:1.1;letter-spacing:-1.12px;font-weight:500;margin:24px 0}
-h1 span{color:var(--accent)}
+h1{font-size:56px;line-height:1.1;letter-spacing:-1.12px;font-weight:600;margin:24px 0}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
 .tags{display:flex;gap:24px;font-size:11px;color:var(--muted);margin-top:32px;flex-wrap:wrap}
 
-/* ---- 开局卡片：深色面 + 发丝线，选中态用 Rosso Corsa 实色 ---- */
-.setup{border:1px solid var(--hairline);background:var(--bg);padding:48px;text-align:center;margin-bottom:32px}
-.setup h2{font-size:36px;font-weight:500;letter-spacing:-.36px;line-height:1.2;margin:16px 0}
+/* ---- 开局卡片 ---- */
+.setup{padding:48px;text-align:center;margin-bottom:32px}
+.setup h2{font-size:36px;font-weight:600;letter-spacing:-.36px;line-height:1.2;margin:16px 0}
 .setup p{font-size:14px;line-height:1.5;color:var(--muted)}
 .cycle-options{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
-.cycle-options button{background:var(--panel);border:1px solid var(--panel);color:var(--text);padding:24px 12px;border-radius:0}
-.cycle-options button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.cycle-options strong{display:block;font-size:42px;font-weight:500;font-variant-numeric:tabular-nums}
+.cycle-options button{background:var(--glass-soft);border:1px solid var(--glass-border-soft);color:var(--text);padding:24px 12px;border-radius:24px;
+  transition:background-color .25s var(--spring),border-color .25s var(--spring),transform .15s var(--spring),box-shadow .25s var(--spring)}
+.cycle-options button[aria-pressed="true"]{background:var(--accent-glass);border-color:rgba(255,255,255,0.35);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 8px 24px rgba(10,132,255,0.35)}
+.cycle-options button:active{transform:scale(0.97)}
+.cycle-options strong{display:block;font-size:42px;font-weight:600}
 .cycle-options small{font-size:12px;margin-left:5px}
 .cycle-options span{display:block;font-size:11px;margin-top:10px;letter-spacing:1.1px;text-transform:uppercase}
 .setup>small{display:block;color:var(--muted);font-size:10px;margin-top:16px}
-.player-profile{text-align:left;margin:24px 0 16px;padding:24px;border:1px solid var(--hairline);background:var(--panel)}
-.player-profile label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+.player-profile{text-align:left;margin:24px 0 16px;padding:24px;border:1px solid var(--glass-border-soft);border-radius:20px;background:var(--glass-soft)}
+.player-profile label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
 .player-profile>div{display:flex;gap:8px}
-.player-profile input{min-width:0;flex:1;font:inherit;color:var(--text);padding:14px 16px;height:48px;border:1px solid var(--hairline);border-radius:4px;background:var(--bg)}
-.player-profile button{font:inherit;border:1px solid #fff;background:transparent;color:#fff;padding:13px 31px;height:48px;border-radius:0;font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.player-profile input{min-width:0;flex:1;font:inherit;color:var(--text);padding:14px 16px;height:48px;
+  border:1px solid var(--glass-border-soft);border-radius:9999px;background:rgba(0,0,0,0.25)}
+.player-profile input::placeholder{color:var(--faint)}
+.player-profile button{font:inherit;border:1px solid rgba(255,255,255,0.3);background:var(--accent-glass);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  color:#fff;padding:13px 31px;height:48px;border-radius:9999px;font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);transition:background-color .25s var(--spring),transform .15s var(--spring)}
+.player-profile button:active{transform:scale(0.97)}
 .player-profile small{display:block;margin-top:12px;line-height:1.6;color:var(--muted);font-size:12px}
 #setupStatus{color:var(--warn);font-size:14px}
-.board-link{display:inline-block;margin-top:16px;background:none;border:0;color:var(--text);font-size:12px;text-decoration:underline;text-underline-offset:5px;padding:6px 4px;border-radius:0}
+.board-link{display:inline-block;margin-top:16px;background:none;border:0;color:var(--text);font-size:12px;text-decoration:underline;text-underline-offset:5px;padding:6px 4px;border-radius:9999px}
 
-/* ---- 主按钮：Rosso Corsa 实色，直角，大写 14px/700/1.4px ---- */
-.next{border:0;border-radius:0;color:#fff;background:var(--accent);font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:14px 32px;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}
-.next:active{background:var(--accent-active)}
+/* ---- 主按钮：带蓝调的玻璃 ---- */
+.next{border:1px solid rgba(255,255,255,0.3);border-radius:9999px;color:#fff;background:var(--accent-glass);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:14px 32px;min-height:52px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 8px 24px rgba(10,132,255,0.3);
+  transition:background-color .25s var(--spring),transform .15s var(--spring),box-shadow .25s var(--spring)}
+.next:active{transform:scale(0.97);background:var(--accent-glass-deep)}
 .next span{letter-spacing:0}
 
-/* ---- 对局面板：#303030 卡片，内层用 #181818 做亮度台阶 ---- */
-.game{background:var(--panel);border:1px solid var(--hairline);border-radius:0;overflow:hidden}
+/* ---- 对局面板 ---- */
+.game{overflow:hidden}
 .gamehead{display:flex;justify-content:space-between;padding:24px 32px;align-items:center;font-size:14px}
 .gamehead small{display:block;margin:6px 0 0 16px;font-size:11px;color:var(--muted)}
-.live{display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:10px}
+.live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--down);margin-right:10px;
+  box-shadow:0 0 0 0 rgba(48,209,88,0.5);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,0.45)}70%{box-shadow:0 0 0 7px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
 .day{font-size:11px;color:var(--muted);letter-spacing:1px;white-space:nowrap}
-.day b{color:var(--text);font-size:23px;margin:0 4px;font-weight:500;font-variant-numeric:tabular-nums}
-.progress{height:2px;background:var(--bg)}
-.progress i{display:block;background:var(--accent);height:2px;transition:width .3s}
-.stats{display:grid;grid-template-columns:1fr 1fr;padding:24px 32px;border-bottom:1px solid var(--bg)}
+.day b{color:var(--text);font-size:23px;margin:0 4px;font-weight:600}
+.progress{height:3px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden}
+.progress i{display:block;background:linear-gradient(90deg,var(--accent),var(--accent-bright));height:3px;border-radius:9999px;transition:width .3s var(--spring)}
+.stats{display:grid;grid-template-columns:1fr 1fr;padding:24px 32px;border-bottom:1px solid var(--glass-border-soft)}
 .stats label{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:10px}
-.stats strong{font-size:27px;font-weight:500;font-variant-numeric:tabular-nums}
+.stats strong{font-size:28px;font-weight:600;letter-spacing:-.5px}
 .stats>div+div{text-align:right}
 
-/* ---- 图表面：#181818 底，浮层文字 + 均线开关 ---- */
-.chart-surface{position:relative;background:var(--bg)}
+/* ---- 图表面：内层加深，蜡烛颜色由 CSS 覆盖 app.js 的写死值 ---- */
+.chart-surface{position:relative;background:var(--glass-deep)}
 .chart-overlay{position:absolute;top:0;left:0;right:0;padding:20px 28px 0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 18px;pointer-events:none}
 .chart-caption{font-size:13px;letter-spacing:1px}
 .chart-caption span{font-size:10px;color:var(--muted);margin-left:12px;letter-spacing:0}
@@ -90,107 +168,161 @@ h1 span{color:var(--accent)}
 .chart-price>div{text-align:right}
 .chart-price span{display:block;font-size:9px;letter-spacing:1.6px;color:var(--muted)}
 .chart-price small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
-.chart-price strong{font-size:42px;line-height:1;font-weight:500;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--text)}
+.chart-price strong{font-size:42px;line-height:1;font-weight:600;letter-spacing:-1px;color:var(--text)}
 .ma-controls{grid-column:1/-1;display:flex;gap:0 16px;flex-wrap:wrap;margin:0;pointer-events:auto}
-.ma-controls button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:5px 0;min-height:28px;color:var(--ma-color);font-size:11px;border-radius:0}
+.ma-controls button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:5px 0;min-height:28px;color:var(--ma-color);font-size:11px;border-radius:9999px}
 .ma-controls button[aria-pressed="false"]{opacity:.45}
 .ma-controls button[aria-pressed="false"] .ma-dot{background:transparent;border-top:1px dashed var(--ma-color)}
 .ma-dot{height:2px;width:9px;background:var(--ma-color);display:inline-block}
 .ma-controls b{font-weight:400}
 #chart{width:100%;height:520px;display:block;background:transparent;margin:0}
+/* 蜡烛红涨绿跌：CSS 覆盖 SVG presentation attribute（app.js 未动） */
+#chart [fill="#da291c"]{fill:var(--up)}
+#chart [fill="#03904a"]{fill:var(--down)}
+#chart [stroke="#da291c"]{stroke:var(--up)}
+#chart [stroke="#03904a"]{stroke:var(--down)}
+#chart [stroke="#303030"]{stroke:rgba(255,255,255,0.14)}
+#chart [stroke="#666666"]{stroke:rgba(255,255,255,0.35)}
+#chart [fill="#969696"]{fill:var(--muted)}
+#chart [fill="#666666"]{fill:var(--faint)}
+#chart [fill="#ffffff14"]{fill:rgba(255,255,255,0.08)}
 .chartfoot{display:flex;justify-content:space-between;padding:12px 28px 20px;color:var(--faint);font-size:10px;background:transparent}
 
-/* ---- 决策区：#181818 底，仓位按钮 #303030，选中 Rosso Corsa ---- */
-.decision{border-top:1px solid var(--hairline);background:var(--bg);padding:24px 32px;display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:end}
-.decision b{font-size:14px;font-weight:500}
+/* ---- 决策区 ---- */
+.decision{border-top:1px solid var(--glass-border-soft);background:var(--glass-deep);padding:24px 32px;display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:end}
+.decision b{font-size:14px;font-weight:600}
 .decision small{display:block;font-size:10px;color:var(--muted);margin-top:7px}
 .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;row-gap:12px}
 .position-readout{grid-column:3;grid-row:1;text-align:center;display:flex;flex-direction:column;gap:3px}
 .position-readout span{font-size:10px;color:var(--muted)}
-.position-readout strong{font-size:25px;font-weight:500;font-variant-numeric:tabular-nums}
-.choices button{grid-row:2;color:var(--text);border:1px solid var(--panel);background:var(--panel);border-radius:0;font-size:12px;padding:12px 4px;min-height:48px;white-space:nowrap}
-.choices button.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.position-readout strong{font-size:25px;font-weight:600}
+.choices button{grid-row:2;color:var(--text);border:1px solid var(--glass-border-soft);background:var(--glass-soft);border-radius:9999px;font-size:12px;padding:12px 4px;min-height:48px;white-space:nowrap;
+  transition:background-color .25s var(--spring),border-color .25s var(--spring),transform .15s var(--spring)}
+.choices button.selected{background:var(--accent-glass);color:#fff;border-color:rgba(255,255,255,0.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25)}
+.choices button:active{transform:scale(0.97)}
 .decision p{grid-column:1/-1;margin:0;text-align:center;font-size:11px;color:var(--muted);min-height:17px}
 .up{color:var(--up)}
 .down{color:var(--down)}
 
-/* ---- 结算：Rosso Corsa 通栏（livery-band），白字 ---- */
-#result{padding:48px 32px;margin-top:24px;background:var(--accent);color:#fff;border-radius:0}
-#result h2{font-size:36px;font-weight:500;letter-spacing:-.36px;line-height:1.2;margin:12px 0}
+/* ---- 结算：蓝调玻璃通栏（取代法拉利红带） ---- */
+#result{padding:48px 32px;margin-top:24px;
+  background:linear-gradient(135deg,rgba(10,132,255,0.35),rgba(100,210,255,0.16));
+  color:#fff}
+#result h2{font-size:36px;font-weight:600;letter-spacing:-.36px;line-height:1.2;margin:12px 0}
 #result p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.85)}
 #result .resultstats{display:flex;gap:32px;flex-wrap:wrap;font-size:14px;margin:16px 0}
-#result .next{background:var(--bg);color:#fff;margin-top:16px}
-#result .next:active{background:#000}
+#result .next{background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 8px 24px rgba(0,0,0,0.25);margin-top:16px}
+#result .next:active{background:rgba(255,255,255,0.08)}
 #result .eyebrow{color:rgba(255,255,255,.8)}
 
-/* ---- 下方三段说明 + 记录 + 页脚 ---- */
-.lower{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:96px 0}
-.lower span{color:var(--accent);font-size:11px;font-weight:600;letter-spacing:1.1px}
+/* ---- 下方三段说明：玻璃小卡 ---- */
+.lower{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:96px 0}
+.lower>div{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:24px;padding:28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 8px 32px rgba(0,0,0,0.35)}
+.lower span{background:linear-gradient(90deg,var(--accent),var(--accent-bright));-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-size:11px;font-weight:600;letter-spacing:1.1px}
 .lower h3{font-size:18px;font-weight:700;margin:16px 0 8px}
-.lower p{font-size:14px;color:var(--muted);line-height:1.5}
-details{border-top:1px solid var(--hairline);padding:24px 0;font-size:12px}
+.lower p{font-size:14px;color:var(--muted);line-height:1.5;margin:0}
+details{border-top:1px solid var(--glass-border-soft);padding:24px 0;font-size:12px}
 summary{cursor:pointer}
 summary span{float:right;color:var(--muted)}
 #log{padding:12px 0;color:var(--muted);line-height:2}
-footer{padding:64px 48px 64px 0;display:flex;justify-content:space-between;border-top:1px solid var(--hairline)}
-footer b{font-size:25px;font-weight:500}
+footer{padding:64px 48px 64px 0;display:flex;justify-content:space-between;border-top:1px solid var(--glass-border-soft)}
+footer b{font-size:25px;font-weight:600}
 footer span{font-size:10px;line-height:1.9;text-align:right;color:var(--muted)}
-dialog{max-width:480px;width:90%;background:var(--panel);color:var(--text);border:1px solid #444;border-radius:0;padding:32px}
-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(5px)}
-dialog h2{font-size:26px;font-weight:500;letter-spacing:-.36px;line-height:1.2}
+dialog{max-width:480px;width:90%;color:var(--text);padding:32px}
+dialog::backdrop{background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+dialog h2{font-size:26px;font-weight:600;letter-spacing:-.36px;line-height:1.2}
 dialog p{font-size:14px;line-height:1.7;color:var(--muted)}
 
-/* ---- 排行榜：名次数字用 Rosso Corsa（race-position-cell），前三徽章纯色描边、无渐变 ---- */
-.board{border:1px solid var(--hairline);background:var(--bg);padding:48px;margin-bottom:32px}
-.board h2{font-size:36px;font-weight:500;letter-spacing:-.36px;line-height:1.2;margin:16px 0 8px}
+/* ---- 排行榜 ---- */
+.board{padding:48px;margin-bottom:32px}
+.board h2{font-size:36px;font-weight:600;letter-spacing:-.36px;line-height:1.2;margin:16px 0 8px}
 .board-note{font-size:12px;color:var(--muted);line-height:1.8}
-.board-tabs{display:flex;gap:4px 24px;flex-wrap:wrap;margin:0 0 4px;border-bottom:1px solid var(--hairline)}
-.board-tabs button{border:0;background:none;padding:12px 2px;font-size:13px;color:var(--faint);border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0}
+.board-tabs{display:flex;gap:4px 24px;flex-wrap:wrap;margin:0 0 4px;border-bottom:1px solid var(--glass-border-soft)}
+.board-tabs button{border:0;background:none;padding:12px 2px;font-size:13px;color:var(--faint);border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;
+  transition:color .25s var(--spring),border-color .25s var(--spring)}
 .board-tabs button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent)}
 .board-tabs button small{font-size:10px;color:var(--faint);margin-left:5px}
 .board-summary{display:flex;gap:16px 34px;flex-wrap:wrap;padding:20px 0 8px}
 .board-summary span{font-size:10px;letter-spacing:1.4px;color:var(--faint);text-transform:uppercase}
-.board-summary b{display:block;font-size:22px;font-weight:500;color:var(--text);margin-top:6px;font-variant-numeric:tabular-nums}
+.board-summary b{display:block;font-size:22px;font-weight:600;color:var(--text);margin-top:6px}
 .board-summary b.up{color:var(--up)}
 .board-summary b.down{color:var(--down)}
 .board-rows{margin-top:8px}
-.board-row{display:grid;grid-template-columns:40px 120px minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:14px 4px;border-top:1px solid var(--hairline);font-size:13px;font-variant-numeric:tabular-nums}
+.board-row{display:grid;grid-template-columns:40px 120px minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:14px 4px;border-top:1px solid var(--glass-border-soft);font-size:13px;border-radius:12px;
+  transition:background-color .25s var(--spring)}
 .board-row.head{border-top:0;padding-top:4px;padding-bottom:2px;font-size:10px;letter-spacing:1.4px;color:var(--faint);text-transform:uppercase}
-.board-row .rk{font-size:15px;font-weight:500}
+.board-row .rk{font-size:15px;font-weight:600}
 .board-row .rt{font-weight:700;font-size:15px}
-.board-row.rank-1 .rk,.board-row.rank-2 .rk,.board-row.rank-3 .rk{color:var(--accent);font-weight:700}
+.board-row.rank-1 .rk{color:var(--accent-bright);font-weight:700}
+.board-row.rank-2 .rk{color:var(--accent);font-weight:700}
+.board-row.rank-3 .rk{color:var(--violet);font-weight:700}
 .board-row .meta{color:var(--muted);font-size:12px;line-height:1.7}
-.board-row .meta b{font-size:14px;color:var(--text);font-weight:500}
-.board-row .meta .tag{display:inline-block;background:var(--accent);color:#fff;font-size:9px;padding:2px 7px;border-radius:0;margin-right:8px;letter-spacing:1px}
-.board-row.rank-1 .meta b,.board-row.rank-2 .meta b,.board-row.rank-3 .meta b{display:inline-block;padding:2px 10px;border:1px solid var(--faint);border-radius:0}
-.board-row.rank-1 .meta b{border-color:var(--accent);color:var(--accent)}
+.board-row .meta b{font-size:14px;color:var(--text);font-weight:600}
+.board-row .meta .tag{display:inline-block;background:var(--accent-glass);color:#fff;font-size:9px;padding:2px 7px;border-radius:9999px;margin-right:8px;letter-spacing:1px}
+.board-row.rank-1 .meta b,.board-row.rank-2 .meta b,.board-row.rank-3 .meta b{display:inline-block;padding:2px 10px;border:1px solid var(--glass-border-soft);border-radius:9999px}
+.board-row.rank-1 .meta b{border-color:var(--accent-bright);color:var(--accent-bright)}
 .board-row time{color:var(--faint);font-size:11px;white-space:nowrap}
 .board-row.fresh{border-left:2px solid var(--accent);padding-left:12px}
 .board-empty{padding:28px 0 12px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
 .board-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}
-.board-clear{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:4px;padding:6px 2px;border-radius:0;flex-shrink:0}
+.board-clear{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:4px;padding:6px 2px;border-radius:9999px;flex-shrink:0}
 .board-clear.armed{color:var(--warn);font-weight:600;text-decoration:none}
-.my-rank{display:flex;flex-direction:column;gap:9px;padding:24px;margin:20px 0;background:var(--panel);border:1px solid var(--hairline);border-radius:0}
-.my-rank strong{font-size:27px;font-weight:500}
+.my-rank{display:flex;flex-direction:column;gap:9px;padding:24px;margin:20px 0;background:var(--glass-soft);border:1px solid var(--glass-border-soft);border-radius:20px}
+.my-rank strong{font-size:27px;font-weight:600}
 .my-rank small{font-size:14px;font-weight:400}
 .my-rank>span{font-size:13px;color:var(--muted)}
 
 [hidden]{display:none!important}
 
+/* ---- hover 效果只在可悬停设备上 ---- */
+@media (hover:hover){
+  .glass:hover::after{opacity:1}
+  .quiet:hover{background:rgba(255,255,255,0.14)}
+  .cycle-options button:hover{border-color:var(--glass-border)}
+  .cycle-options button[aria-pressed="true"]:hover{background:rgba(10,132,255,0.65)}
+  .next:hover{background:rgba(10,132,255,0.65)}
+  #result .next:hover{background:rgba(255,255,255,0.24)}
+  .choices button:hover{border-color:var(--glass-border)}
+  .choices button.selected:hover{background:rgba(10,132,255,0.65)}
+  .board-row:hover{background:rgba(255,255,255,0.05)}
+  .board-row.head:hover{background:none}
+  .board-tabs button:hover{color:var(--text)}
+  .board-clear:hover{color:var(--text)}
+  .board-link:hover{color:var(--accent-bright)}
+  .player-profile button:hover{background:rgba(10,132,255,0.65)}
+}
+
+/* ---- 减弱动效：全部静止 ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .orb{animation:none}
+}
+
 @media(max-width:650px){
   main{padding:0 16px}
   header{height:64px}
   .brand span{display:none}
+  .orb-a{width:340px;height:340px}
+  .orb-b{width:300px;height:300px;opacity:.28}
+  .orb-c{width:320px;height:320px;opacity:.24}
+  .orb-d{display:none}
   .intro{padding:48px 0 32px}
   h1{font-size:32px;letter-spacing:-.64px;margin:16px 0}
   .intro p{font-size:12px;margin-top:16px}
   .tags{gap:16px;font-size:10px;margin-top:24px}
-  .setup{padding:24px 16px}
+  .setup{padding:24px 16px;border-radius:20px}
   .setup h2{font-size:26px}
   .cycle-options{gap:8px;margin:20px 0}
-  .cycle-options button{padding:20px 5px}
+  .cycle-options button{padding:20px 5px;border-radius:20px}
   .cycle-options strong{font-size:33px}
   .player-profile{padding:16px}
+  .player-profile>div{flex-direction:column}
+  .player-profile button{width:100%}
+  .game{border-radius:20px}
   .gamehead{padding:20px 16px}
   .stats{padding:20px 16px}
   .stats strong{font-size:21px}
@@ -211,12 +343,13 @@ dialog p{font-size:14px;line-height:1.7;color:var(--muted)}
   .position-readout{flex-direction:row;justify-content:center;align-items:baseline;flex-wrap:wrap;column-gap:5px}
   .position-readout span{font-size:9px}
   .position-readout strong{font-size:19px}
-  #result{padding:32px 16px}
+  #result{padding:32px 16px;border-radius:20px}
   #result h2{font-size:28px}
-  .lower{gap:16px;padding:48px 0}
+  .lower{gap:16px;padding:48px 0;grid-template-columns:1fr}
+  .lower>div{padding:20px;border-radius:20px}
   .lower h3{font-size:15px}
   .lower p{font-size:12px}
-  .board{padding:24px 16px}
+  .board{padding:24px 16px;border-radius:20px}
   .board h2{font-size:26px}
   .board-tabs{gap:2px 18px}
   .board-row{grid-template-columns:28px 92px minmax(0,1fr)}
@@ -226,6 +359,7 @@ dialog p{font-size:14px;line-height:1.7;color:var(--muted)}
   .board-foot{flex-direction:column;align-items:flex-start}
   .my-rank{padding:18px}
   .my-rank strong{font-size:23px}
+  dialog{padding:24px;border-radius:20px}
   footer{padding:32px 0}
   footer span{font-size:9px}
 }

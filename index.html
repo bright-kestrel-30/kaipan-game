@@ -5,6 +5,7 @@
    只设 html[data-theme] 与 theme-color，不碰 app.js 逻辑。 */
 (function(){
   var shell=false;
+  if(window.parent!==window)document.documentElement.classList.add('wb-embedded');
   function apply(t){
     document.documentElement.setAttribute('data-theme',t);
     document.documentElement.style.colorScheme=t;

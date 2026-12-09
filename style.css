@@ -471,3 +471,6 @@ button{border-radius:999px;transition:transform .18s cubic-bezier(.22,1,.36,1)}
 button:active{transform:scale(.96)}
 input{border-radius:999px}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:hover,button:active{transform:none}}
+
+/* 嵌在财经工作台内时避让外壳顶部导航胶囊，独立打开不生效 */
+html.wb-embedded main{padding-top:calc(58px + env(safe-area-inset-top, 0px))}

@@ -12,8 +12,8 @@
   --glass:rgba(255,255,255,0.08);
   --glass-soft:rgba(255,255,255,0.05);
   --glass-deep:rgba(0,0,0,0.18);
-  --glass-border:rgba(255,255,255,0.22);
-  --glass-border-soft:rgba(255,255,255,0.12);
+  --glass-border:rgba(255,255,255,0.10);
+  --glass-border-soft:rgba(255,255,255,0.07);
   --text:#ffffff;
   --muted:#a1a1aa;
   --faint:#71717a;
@@ -460,8 +460,8 @@ html[data-theme="light"] .board-row.rank-3 .rk{color:var(--violet)}
 /* ===== Liquid Glass (bilalgursen/liquid-glass 规格) + iOS 平滑圆角 ===== */
 :root{--lg-tint:rgba(255,255,255,.85);--lg-rim:rgba(0,0,0,.06);--lg-accent:#3291FF;
 --lg-shadow:0 16.5px 36px rgba(0,0,0,.08),0 26.4px 55.9px rgba(0,0,0,.08)}
-html[data-theme="dark"]{--lg-tint:rgba(40,40,40,.62);--lg-rim:rgba(255,255,255,.45)}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--lg-tint:rgba(40,40,40,.62);--lg-rim:rgba(255,255,255,.45)}}
+html[data-theme="dark"]{--lg-tint:rgba(40,40,40,.62);--lg-rim:rgba(255,255,255,.12);--lg-shadow:0 18px 42px rgba(0,0,0,.20),0 30px 64px rgba(0,0,0,.16)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--lg-tint:rgba(40,40,40,.62);--lg-rim:rgba(255,255,255,.12);--lg-shadow:0 18px 42px rgba(0,0,0,.20),0 30px 64px rgba(0,0,0,.16)}}
 .glass,dialog.glass{border-radius:28px;corner-shape:squircle;background:var(--lg-tint)!important;
 -webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5);
 box-shadow:var(--lg-shadow),inset 0 0 0 .95px var(--lg-rim)}
@@ -474,3 +474,15 @@ input{border-radius:999px}
 
 /* 嵌在财经工作台内时避让外壳顶部导航胶囊，独立打开不生效 */
 html.wb-embedded main{padding-top:calc(58px + env(safe-area-inset-top, 0px))}
+
+/* 夜模式一体化：卡片/按钮/输入框不用银边，靠明暗差与柔影分层（日模式不动） */
+html:not([data-theme="light"]) .glass{border-color:rgba(255,255,255,0.08);box-shadow:inset 0 1px 0 rgba(255,255,255,0.10),0 18px 42px rgba(0,0,0,0.20),0 30px 64px rgba(0,0,0,0.16)}
+html:not([data-theme="light"]) .lower>div{border-color:rgba(255,255,255,0.08);box-shadow:inset 0 1px 0 rgba(255,255,255,0.10),0 18px 42px rgba(0,0,0,0.20),0 30px 64px rgba(0,0,0,0.16)}
+html:not([data-theme="light"]) .brand b{border-color:rgba(255,255,255,0.12);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 4px 16px rgba(0,0,0,0.18)}
+html:not([data-theme="light"]) .quiet{border-color:rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.10)}
+html:not([data-theme="light"]) .cycle-options button[aria-pressed="true"],
+html:not([data-theme="light"]) .choices button.selected{border-color:rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 8px 24px rgba(10,132,255,0.22)}
+html:not([data-theme="light"]) .player-profile button,
+html:not([data-theme="light"]) .next{border-color:rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 8px 24px rgba(10,132,255,0.20)}
+html:not([data-theme="light"]) #result .next{border-color:rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 8px 24px rgba(0,0,0,0.16)}
+html:not([data-theme="light"]) input{border-color:rgba(255,255,255,0.08)}
